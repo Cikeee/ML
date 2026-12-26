@@ -63,6 +63,28 @@ input{min-height:46px}
 #reset{margin-top:6px;font-size:.9rem;color:var(--mute)}
 #spin{min-height:56px;font-size:1.15rem}
 .chips button[aria-pressed="true"]{background:#3b55d9;color:#fff}
+
+:root,:root[data-theme="light"],:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#111c3d;--card:rgba(48,70,125,.55);--fg:#f2f6ff;--mute:#a9bce8;--line:#5773b5;color-scheme:dark}
+body{background:radial-gradient(circle at 50% 0,#3d5a9e,#1a2854 45%,#0b1230) fixed;min-height:100vh}
+h1{color:#ffe39a;font-style:italic;text-shadow:0 2px 0 #7a4b00,0 0 18px rgba(120,200,255,.6)}
+section{border:1px solid var(--line);border-top:3px solid #7fd6ff;border-radius:4px}
+.tabs{background:#0d1638;border:1px solid var(--line);border-radius:4px}
+.tabs button{border-radius:0;clip-path:none}
+.tabs button[aria-selected="true"]{background:linear-gradient(#8fe0ff,#2f7fd0);color:#06122e;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+button{border:0;border-radius:0;background:linear-gradient(#ffe9a8,#e0a526);color:#3a2400;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.plain{background:#25386e;color:#f2f6ff}
+#win{background:linear-gradient(#7ee0ff,#1f74c9);color:#04142f}
+#lose,#yes{background:linear-gradient(#ff8a9a,#b91f45);color:#fff}
+input,select{background:#0d1638;border-radius:2px}
+#pop section,#ask section{background:#1b2a58}
+.orbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.orbs div{aspect-ratio:1;border-radius:50%;border:3px solid #e86bc4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;color:var(--mute);text-align:center;background:rgba(10,18,50,.45)}
+.orbs div:nth-child(2){border-color:#e8c063}
+.orbs div:nth-child(3){border-color:#63d47a}
+.orbs b{font-size:1.25rem;color:#fff}
+#hero{background:#0d1638;border:2px solid #7fd6ff}
+#hero.done{border-color:#ffd35a;box-shadow:0 0 24px rgba(255,200,70,.55)}
+#hero b{color:#ffe39a}
 </style>
 </head>
 <body>
@@ -77,6 +99,9 @@ input{min-height:46px}
 <p class="hint">Tekan Menang atau Kalah setiap selesai match.</p>
 <img id="badge" alt="">
 <p class="stars">Bintang sekarang<b><img src="data:image/webp;base64,UklGRn4DAABXRUJQVlA4WAoAAAAQAAAAGAAAGAAAQUxQSCwBAAABkKPtnyIpX3VV7+KWukYb4+4a6QXcJXdJh8hCMgi5AOwBsBu4u2t31f+HtB0hIiaApvkwus2Yc2MIrpvr2kfowLNF6csEXDvHoH6rh2/lOaxk+jxA1iTzuWfMfZmiruFDyBzgA4DnmEpJZkvIAB8cLh/YfOLqvdJU+XPwwo45o4ANvSdJkkxN7evl3VM3F7JUxKT6VEYl3RvFvGhJbaPeTCOw5JOsRdL7WXgCmwqzRqavqwhAzk6lJqZyMYH/A6eVGm0jp9KzQtZAv6fi6rYoNTCtwVflHFcpyZJVrG1yWoUsShZNpo11nisqovT85k8pljpKqHCM+CjTlz1DmNEr9FsnyWtGftHD7ePAOSYc/6pzhJrxt/aMw3lH5h0zz+8jq4CQ44LjfxfA8T9WUDggLAIAAFANAJ0BKhkAGQA+MRSIQqIhIRQGqCADBLYATplCOBvAPyA/DPnz9XO++TJRSH8AyQD9IOtL8oCjV/kBtgHcL+6TSX/HU8T/b+nR/b+Vn58/4nqof5zrweTMHbfiZg13GVlhhxTrmZFnN9iRbn1JQJ4IQwAA/v8SnRloBok0drQBu3m9Tb+P+au85dt7mlZJU+w3XJ3kpVU9HjW/QH/djZHNPwDEqPDeYtAI7SoKS8YY2j6rjdraey58skrc/c6zDlI3sHeztHRLFSQhiN2a38RP951ZY9ZvvfOvqcUf2Zgi4hqS7TJhwJKEkG2PNzqE+Y3iwFfBe6S03OoBw/dcxanQMjAfJfXl8O2tGcJ6BWprI/qX60eLRXkQ5H+DX47bRObT19nOklXqn/HDhpJfVyGBM9rWJmP+67jOIH464p2dn/xZTMZf/EczOwGj3f/aDUzp+Lk1o8h6SjyHUv435sTtfLxYJtPPLT30gu1WbRk3T6Tda7k06genZMitESlcjfMuwCTI9zrvmvtxwXNXiY0KdHASvW1SxYjfi9Hrg++HoXL/7k+6I8Npf4pGOWhIOPzTPhU/6vciv666ofvZksv/9f9ZfFsmYbMII8/wbv6gZ+9c7uRwSYX0SlEhhMUPBUxg/T/v/LAlWmxk/2nyNv5om2TzQz/Jm2BiA3afe/6Zi7ulAf5U7WPsyR8fzPwGyb2Zx6dc7iK7aOvTp74qgb/Dtstd/17+ZP7RAAA=" alt="Bintang" style="width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:8px"><span id="s">0</span></b><span id="tier" style="display:block;font-weight:700;color:var(--fg)"></span><span id="sum"></span></p>
+<div class="orbs">
+<div><b id="om">0</b>Match</div><div><b id="ow">0%</b>Win rate</div><div><b id="ol">0 / 0</b>Menang / kalah</div>
+</div>
 <div class="row"><button id="win">Menang +1</button><button id="lose">Kalah -1</button></div>
 <div class="row" style="grid-template-columns:1fr"><button class="plain" id="reset">Reset semua</button></div>
 <label style="margin:14px 0 0">Ubah jumlah bintang<input id="star" type="number" min="0"></label>
@@ -173,6 +198,10 @@ function render() {
   $("s").textContent = d.star;
   $("sum").textContent = d.w + " menang, " + d.l + " kalah, winrate " + (total ? (d.w / total * 100).toFixed(2) : 0) + "%";
   $("star").value = d.star;
+  $("om").textContent = total;
+  $("ow").textContent = (total ? (d.w / total * 100).toFixed(1) : 0) + "%";
+  $("ol").textContent = d.w + " / " + d.l;
+  $("sum").hidden = true;
   showRank();
   $("now").value = d.star;
   $("pop").hidden = !!d.setup;
