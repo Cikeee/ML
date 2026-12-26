@@ -97,12 +97,49 @@ button:disabled{opacity:.45}
 #badge.pop{animation:pop .45s}
 @keyframes pop{50%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){#badge.pop{animation:none}.meter i{transition:none}}
+/* Perapian tampilan */
+main{padding:20px 16px 28px}
+h1{font-size:1.65rem;margin:0 0 14px;line-height:1.2}
+.season{text-align:center;margin:0 0 16px;font-size:.85rem;color:var(--mute)}
+#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;font-variant-numeric:tabular-nums}
+#cd span{background:rgba(13,22,56,.75);border:1px solid var(--line);border-bottom:2px solid #e0a526;padding:8px 2px}
+#cd b{display:block;font-size:1.35rem;color:#ffe39a}
+section{box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.tabs{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.stars{margin:8px 0 10px}
+.stars b{font-size:4rem;color:#ffe39a;font-variant-numeric:tabular-nums}
+.meter{height:12px;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.orbs b{font-variant-numeric:tabular-nums}
+.orbs div{box-shadow:inset 0 0 18px rgba(127,214,255,.18)}
+#safe,#undo,#reset{font-size:.85rem;min-height:44px}
+#reset{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.out b{color:#ffe39a}
+#hero{min-height:130px;display:grid;place-content:center}
+input:focus,select:focus{border-color:#7fd6ff}
+/* Gaya layar rank ML */
+body{background:linear-gradient(115deg,transparent 40%,rgba(90,150,255,.09) 40% 52%,transparent 52%) fixed,linear-gradient(#16285c,#0a1130 60%,#070b1f) fixed}
+h1,h2,#tier,#cd b,.stars b,.tabs button,#win,#lose,#spin,#apply,#hero b{font-family:"CinzelML",Georgia,serif;font-weight:700}
+h1{font-style:normal;color:#f6d77a;text-shadow:0 2px 0 #3a2400;padding-bottom:10px;background:linear-gradient(90deg,transparent,#d9a93c,transparent) bottom/100% 2px no-repeat}
+h2{color:#f6d77a}
+section{background:linear-gradient(#1b2d63,#111c43);border:2px solid #b8892e;border-radius:0;box-shadow:inset 0 0 0 3px #0a1130,inset 0 0 0 4px #4a66ad;padding:22px 16px}
+#cd span{border:1px solid #b8892e;background:#0a1130;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.tabs{box-shadow:none;border-color:#b8892e}
+#five{display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 14px}
+#five[hidden],.stars[hidden]{display:none}
+#five i{width:38px;height:38px;background:#2b3a6b;clip-path:polygon(50% 0,62% 35%,98% 35%,69% 57%,79% 92%,50% 71%,21% 92%,31% 57%,2% 35%,38% 35%)}
+#five i:nth-child(3){width:48px;height:48px}
+#five i.on{background:linear-gradient(#fff3bd,#f2b51f 55%,#b36b00)}
+.orbs{gap:2px;background:#b8892e;border:1px solid #b8892e}
+.orbs div,.orbs div:nth-child(n){aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#0a1130;padding:10px 2px}
+#win,#lose{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%)}
+#badge{filter:none}
+#win{background:linear-gradient(#7ee89a,#16803c);color:#04200e}
 </style>
 </head>
 <body>
 <main>
 <h1>Perjalanan Imortal 555</h1>
-<div style="text-align:center;margin:0 0 12px;color:var(--mute)">Season 43 berakhir dalam (perkiraan)<b id="cd" style="display:block;font-size:1.3rem;color:#ffe39a"></b></div>
+<div class="season">Season 43 berakhir dalam<div id="cd"></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" data-t="track">Tracker</button>
 <button role="tab" data-t="calcs">Kalkulator</button>
@@ -111,6 +148,7 @@ button:disabled{opacity:.45}
 <section id="track">
 <p class="hint">Tekan Menang atau Kalah setiap selesai match.</p>
 <img id="badge" alt="">
+<div id="five" role="img"></div>
 <p class="stars">Bintang sekarang<b><img src="data:image/webp;base64,UklGRn4DAABXRUJQVlA4WAoAAAAQAAAAGAAAGAAAQUxQSCwBAAABkKPtnyIpX3VV7+KWukYb4+4a6QXcJXdJh8hCMgi5AOwBsBu4u2t31f+HtB0hIiaApvkwus2Yc2MIrpvr2kfowLNF6csEXDvHoH6rh2/lOaxk+jxA1iTzuWfMfZmiruFDyBzgA4DnmEpJZkvIAB8cLh/YfOLqvdJU+XPwwo45o4ANvSdJkkxN7evl3VM3F7JUxKT6VEYl3RvFvGhJbaPeTCOw5JOsRdL7WXgCmwqzRqavqwhAzk6lJqZyMYH/A6eVGm0jp9KzQtZAv6fi6rYoNTCtwVflHFcpyZJVrG1yWoUsShZNpo11nisqovT85k8pljpKqHCM+CjTlz1DmNEr9FsnyWtGftHD7ePAOSYc/6pzhJrxt/aMw3lH5h0zz+8jq4CQ44LjfxfA8T9WUDggLAIAAFANAJ0BKhkAGQA+MRSIQqIhIRQGqCADBLYATplCOBvAPyA/DPnz9XO++TJRSH8AyQD9IOtL8oCjV/kBtgHcL+6TSX/HU8T/b+nR/b+Vn58/4nqof5zrweTMHbfiZg13GVlhhxTrmZFnN9iRbn1JQJ4IQwAA/v8SnRloBok0drQBu3m9Tb+P+au85dt7mlZJU+w3XJ3kpVU9HjW/QH/djZHNPwDEqPDeYtAI7SoKS8YY2j6rjdraey58skrc/c6zDlI3sHeztHRLFSQhiN2a38RP951ZY9ZvvfOvqcUf2Zgi4hqS7TJhwJKEkG2PNzqE+Y3iwFfBe6S03OoBw/dcxanQMjAfJfXl8O2tGcJ6BWprI/qX60eLRXkQ5H+DX47bRObT19nOklXqn/HDhpJfVyGBM9rWJmP+67jOIH464p2dn/xZTMZf/EczOwGj3f/aDUzp+Lk1o8h6SjyHUv435sTtfLxYJtPPLT30gu1WbRk3T6Tda7k06genZMitESlcjfMuwCTI9zrvmvtxwXNXiY0KdHASvW1SxYjfi9Hrg++HoXL/7k+6I8Npf4pGOWhIOPzTPhU/6vciv666ofvZksv/9f9ZfFsmYbMII8/wbv6gZ+9c7uRwSYX0SlEhhMUPBUxg/T/v/LAlWmxk/2nyNv5om2TzQz/Jm2BiA3afe/6Zi7ulAf5U7WPsyR8fzPwGyb2Zx6dc7iK7aOvTp74qgb/Dtstd/17+ZP7RAAA=" alt="Bintang" style="width:44px;height:44px;object-fit:contain;vertical-align:middle;margin-right:8px"><span id="s">0</span></b><span id="tier" style="display:block;font-weight:700;color:var(--fg)"></span><span id="sum"></span></p>
 <div class="next"><div class="meter"><i id="meter"></i></div><span id="left"></span><b id="streak"></b></div>
 <div class="orbs">
@@ -192,7 +230,7 @@ function calc() {
   let text;
   if (need <= 0) text = "<b>Target tercapai</b>";
   else if (p <= 0.5) text = "Winrate kamu harus di atas 50% supaya bintang rata-rata naik.";
-  else text = "<b>± " + Math.ceil(need / (2 * p - 1)) + " match lagi</b>Kurang " + need + " bintang, winrate " + (p * 100).toFixed(1) + "%";
+  else text = "<b>± " + Math.ceil(need / (2 * p - 1)) + " match lagi</b>Kurang " + need + " bintang, winrate " + (p * 100).toFixed(2) + "%";
   $("calc").innerHTML = text;
 }
 $("target").oninput = calc;
@@ -231,6 +269,11 @@ try { d = Object.assign(d, JSON.parse(localStorage.getItem("mlTracker"))); } cat
 function render() {
   const total = d.w + d.l;
   $("s").textContent = pos(d.star).star;
+  // Epic/Legend: tampilkan 5 slot bintang seperti di game; Mythic: angka total
+  $("five").hidden = d.star >= 0;
+  document.querySelector(".stars").hidden = d.star < 0;
+  $("five").setAttribute("aria-label", pos(d.star).star + " dari 5 bintang");
+  $("five").innerHTML = [1, 2, 3, 4, 5].map(n => "<i" + (n <= pos(d.star).star ? ' class="on"' : "") + "></i>").join("");
   $("sum").textContent = d.w + " menang, " + d.l + " kalah, winrate " + (total ? (d.w / total * 100).toFixed(2) : 0) + "%";
   $("om").textContent = total;
   const next = ranks.find(x => x[4] !== undefined && x[4] > d.star);
@@ -241,7 +284,7 @@ function render() {
   let run = 0;
   while (run < d.log.length && d.log[d.log.length - 1 - run].win === d.log[d.log.length - 1].win) run++;
   $("streak").textContent = run > 1 ? (d.log[d.log.length - 1].win ? "Win streak " : "Lose streak ") + run : "";
-  $("ow").textContent = (total ? (d.w / total * 100).toFixed(1) : 0) + "%";
+  $("ow").textContent = (total ? (d.w / total * 100).toFixed(2) : 0) + "%";
   $("ol").textContent = d.w + " / " + d.l;
   $("sum").hidden = true;
   $("undo").disabled = !d.log.length;
@@ -319,11 +362,11 @@ function show(id) {
     $(b.dataset.t).hidden = b.dataset.t !== id;
   });
 }
-// Perkiraan akhir Season 43: 16 Maret 2027 pukul 15.00 WIB
+// Akhir Season 43 dari sisa 73 hari per 26 Des 2026 (jam belum pasti)
 function countdown() {
-  const ms = new Date("2027-03-16T15:00:00+07:00") - Date.now();
+  const ms = new Date("2027-03-09T23:59:59+07:00") - Date.now();
   const t = Math.max(0, Math.floor(ms / 1000));
-  $("cd").textContent = t ? Math.floor(t / 86400) + " hari " + Math.floor(t / 3600) % 24 + " jam " + Math.floor(t / 60) % 60 + " menit " + t % 60 + " detik" : "Season sudah selesai";
+  $("cd").innerHTML = [[Math.floor(t / 86400), "hari"], [Math.floor(t / 3600) % 24, "jam"], [Math.floor(t / 60) % 60, "menit"], [t % 60, "detik"]].map(x => "<span><b>" + x[0] + "</b> " + x[1] + "</span>").join("");
 }
 countdown();
 setInterval(countdown, 1000);
