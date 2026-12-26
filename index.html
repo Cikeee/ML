@@ -100,10 +100,6 @@ button:disabled{opacity:.45}
 /* Perapian tampilan */
 main{padding:20px 16px 28px}
 h1{font-size:1.65rem;margin:0 0 14px;line-height:1.2}
-.season{text-align:center;margin:0 0 16px;font-size:.85rem;color:var(--mute)}
-#cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;font-variant-numeric:tabular-nums}
-#cd span{background:rgba(13,22,56,.75);border:1px solid var(--line);border-bottom:2px solid #e0a526;padding:8px 2px}
-#cd b{display:block;font-size:1.35rem;color:#ffe39a}
 section{box-shadow:0 12px 32px rgba(0,0,0,.35)}
 .tabs{box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .stars{margin:8px 0 10px}
@@ -117,11 +113,10 @@ section{box-shadow:0 12px 32px rgba(0,0,0,.35)}
 input:focus,select:focus{border-color:#7fd6ff}
 /* Gaya layar rank ML */
 body{background:linear-gradient(115deg,transparent 40%,rgba(90,150,255,.09) 40% 52%,transparent 52%) fixed,linear-gradient(#16285c,#0a1130 60%,#070b1f) fixed}
-h1,h2,#tier,#cd b,.stars b,.tabs button,#win,#lose,#spin,#apply,#hero b{font-family:"CinzelML",Georgia,serif;font-weight:700}
+h1,h2,#tier,.stars b,.tabs button,#win,#lose,#spin,#apply,#hero b{font-family:"CinzelML",Georgia,serif;font-weight:700}
 h1{font-style:normal;color:#f6d77a;text-shadow:0 2px 0 #3a2400;padding-bottom:10px;background:linear-gradient(90deg,transparent,#d9a93c,transparent) bottom/100% 2px no-repeat}
 h2{color:#f6d77a}
 section{background:linear-gradient(#1b2d63,#111c43);border:2px solid #b8892e;border-radius:0;box-shadow:inset 0 0 0 3px #0a1130,inset 0 0 0 4px #4a66ad;padding:22px 16px}
-#cd span{border:1px solid #b8892e;background:#0a1130;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
 .tabs{box-shadow:none;border-color:#b8892e}
 #five{display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 14px}
 #five[hidden],.stars[hidden]{display:none}
@@ -132,9 +127,9 @@ section{background:linear-gradient(#1b2d63,#111c43);border:2px solid #b8892e;bor
 #badge{filter:none}
 #win{background:linear-gradient(#7ee89a,#16803c);color:#04200e}
 /* Satu bentuk dan satu garis emas untuk semua */
-button,.tabs button,.tabs button[aria-selected="true"],#win,#lose,#cd span{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-radius:0}
+button,.tabs button,.tabs button[aria-selected="true"],#win,#lose{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-radius:0}
 .orbs div,.orbs div:nth-child(n){border-color:#b8892e;background:#0a1130}
-.orbs b,#cd b{color:#ffe39a}
+.orbs b{color:#ffe39a}
 input,select,.tabs,#hero{border:1px solid #b8892e;border-radius:0}
 .tabs button[aria-selected="true"]{background:linear-gradient(#ffe9a8,#e0a526);color:#3a2400}
 .plain{background:#25386e}
@@ -144,7 +139,6 @@ input,select,.tabs,#hero{border:1px solid #b8892e;border-radius:0}
 <body>
 <main>
 <h1>Perjalanan Imortal 555</h1>
-<div class="season">Season 43 berakhir dalam<div id="cd"></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" data-t="track">Tracker</button>
 <button role="tab" data-t="calcs">Kalkulator</button>
@@ -367,14 +361,6 @@ function show(id) {
     $(b.dataset.t).hidden = b.dataset.t !== id;
   });
 }
-// Akhir Season 43 dari sisa 73 hari per 26 Des 2026 (jam belum pasti)
-function countdown() {
-  const ms = new Date("2027-03-09T23:59:59+07:00") - Date.now();
-  const t = Math.max(0, Math.floor(ms / 1000));
-  $("cd").innerHTML = [[Math.floor(t / 86400), "hari"], [Math.floor(t / 3600) % 24, "jam"], [Math.floor(t / 60) % 60, "menit"], [t % 60, "detik"]].map(x => "<span><b>" + x[0] + "</b> " + x[1] + "</span>").join("");
-}
-countdown();
-setInterval(countdown, 1000);
 tabs.forEach(b => b.onclick = () => show(b.dataset.t));
 show("track");
 render();
