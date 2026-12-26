@@ -116,6 +116,7 @@ button:disabled{opacity:.45}
 <div><b id="om">0</b>Match</div><div><b id="ow">0%</b>Win rate</div><div><b id="ol">0 / 0</b>Menang / kalah</div>
 </div>
 <div class="row"><button id="win">Menang +1</button><button id="lose">Kalah -1</button></div>
+<button class="plain" id="safe" style="width:100%;margin-top:8px">Kalah, tapi bintang aman (protection)</button>
 <div class="row"><button class="plain" id="undo">Batalkan input</button><button class="plain" id="reset">Reset semua</button></div>
 </section>
 <section id="calcs">
@@ -248,18 +249,19 @@ function render() {
   calc();
   try { localStorage.setItem("mlTracker", JSON.stringify(d)); } catch (e) {}
 }
-function match(win) {
+function match(win, safe) {
   const el = $("badge");
   el.classList.remove("pop");
   void el.offsetWidth;
   el.classList.add("pop");
   d.log.push({win: win, before: d.star});
   if (win) { d.w++; d.star++; }
-  else { d.l++; d.star = Math.max(MIN, d.star - 1); }
+  else { d.l++; if (!safe) d.star = Math.max(MIN, d.star - 1); }
   render();
 }
 $("win").onclick = () => match(true);
 $("lose").onclick = () => match(false);
+$("safe").onclick = () => match(false, true);
 $("undo").onclick = () => {
   const x = d.log.pop();
   if (!x) return;
